@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Butter by the Dozen — Business Bay Performance</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #111110;
+  color: #f0ede6;
+  padding: 32px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.header { margin-bottom: 28px; }
+.pills { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.pill {
+  background: #1e1e1c;
+  border: 0.5px solid #333;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #888780;
+}
+h1 { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.subtitle { font-size: 13px; color: #888780; margin-top: 4px; }
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.kpi {
+  background: #1a1a18;
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-align: center;
+}
+.kpi-label { font-size: 11px; color: #888780; margin-bottom: 4px; }
+.kpi-value { font-size: 22px; font-weight: 500; }
+.kpi-sub { font-size: 11px; color: #666660; margin-top: 3px; }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #888780;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.leg-box { width: 12px; height: 12px; border-radius: 2px; }
+.leg-dash { width: 22px; height: 0; }
+.chart-wrap {
+  background: #1a1a18;
+  border-radius: 10px;
+  padding: 20px 16px 12px 8px;
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+.note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 0.5px solid #2a2a28;
+  font-size: 11px;
+  color: #888780;
+}
+.note-bar { width: 2px; height: 28px; background: #378ADD; border-radius: 1px; flex-shrink: 0; }
+.insight {
+  background: #1a1a18;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #b0ada6;
+}
+.insight strong { color: #f0ede6; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="pills">
+    <span class="pill">noon Food</span>
+    <span class="pill">Business Bay</span>
+    <span class="pill">1 May – 16 Jun 2026</span>
+  </div>
+  <h1>Business Bay — Growth Attribution</h1>
+  <p class="subtitle">CPC listing campaign + FTU discount activated 25 May</p>
+</div>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="kpi-label">CPC orders</div>
+    <div class="kpi-value" style="color:#378ADD;">58</div>
+    <div class="kpi-sub">of 133 total (44%)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">CPC new customers</div>
+    <div class="kpi-value" style="color:#378ADD;">39</div>
+    <div class="kpi-sub">of 62 post-activation</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">CPC sessions</div>
+    <div class="kpi-value" style="color:#378ADD;">800</div>
+    <div class="kpi-sub">of 1,037 post-activation</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Discount burn</div>
+    <div class="kpi-value" style="color:#E24B4A;">AED 843</div>
+    <div class="kpi-sub">~AED 14 / new customer</div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="leg-box" style="background:#378ADD;"></span>New customers (orders)</div>
+  <div class="legend-item"><span class="leg-box" style="background:#B5D4F4;"></span>Returning customers (orders)</div>
+  <div class="legend-item"><span class="leg-dash" style="border-top:2px dashed #888780;"></span>Sessions</div>
+  <div class="legend-item"><span class="leg-dash" style="border-top:2px dashed #E24B4A;"></span>Discount burn (AED)</div>
+</div>
+
+<div class="chart-wrap">
+  <canvas id="cBB" role="img" aria-label="Stacked bar and line chart for Business Bay from May 1 to June 16. New customer orders in dark blue, returning in light blue. Sessions as grey dashed line. Discount burn as red dashed line. Activation marker at May 25.">Business Bay daily performance May 1 to June 16 2026.</canvas>
+</div>
+
+<div class="note">
+  <div class="note-bar"></div>
+  <span>Dashed vertical line marks 25 May — CPC listing &amp; FTU discount activation</span>
+</div>
+
+<div class="insight">
+  <strong>Growth is primarily CPC-driven.</strong> The CPC campaign accounts for 77% of post-activation sessions and 63% of new customers acquired. The FTU discount acts as the conversion catalyst — at ~AED 14 per new customer acquired, it's an efficient rate for a branch at this stage. Orders/day have grown from 3.0 pre-activation to 4.6 in June, with peak days of 9 orders on Jun 11 and 12.
+</div>
+
+<script>
+const labels = ['1 May','3 May','5 May','8 May','9 May','10 May','11 May','12 May','13 May','14 May','15 May','16 May','17 May','18 May','19 May','20 May','21 May','22 May','23 May','24 May','25 May','26 May','27 May','28 May','29 May','30 May','31 May','1 Jun','2 Jun','3 Jun','4 Jun','5 Jun','6 Jun','7 Jun','8 Jun','9 Jun','10 Jun','11 Jun','12 Jun','13 Jun','14 Jun','15 Jun','16 Jun'];
+const newCust  = [2,5,1,1,5,2,1,3,1,1,3,1,3,1,1,2,1,3,2,3,1,4,0,0,1,0,2,0,0,1,6,5,5,1,1,4,4,8,6,3,1,6,3];
+const repeat   = [1,4,0,1,1,0,0,2,0,0,1,3,2,0,0,1,0,0,1,0,0,0,3,1,0,1,0,1,2,2,0,1,1,1,0,2,0,1,3,2,3,0,1];
+const sessions = [26,31,21,34,24,21,18,18,15,16,31,16,26,12,11,24,18,30,22,21,11,45,56,63,41,44,47,32,27,48,43,55,50,43,31,61,58,55,56,47,52,41,31];
+const discount = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48,23,8,8,0,8,11,47,29,77,46,96,10,16,50,44,79,82,37,45,40,39];
+const activationIdx = 20;
+const tickShow = ['1 May','10 May','18 May','25 May','1 Jun','8 Jun','16 Jun'];
+
+new Chart(document.getElementById('cBB'), {
+  data: {
+    labels,
+    datasets: [
+      { label:'New customers', data:newCust, type:'bar', yAxisID:'yOrders', backgroundColor:'#378ADD', stack:'orders', order:2, borderRadius:{topLeft:3,topRight:3}, borderSkipped:false },
+      { label:'Returning customers', data:repeat, type:'bar', yAxisID:'yOrders', backgroundColor:'#B5D4F4', stack:'orders', order:3, borderRadius:{topLeft:3,topRight:3}, borderSkipped:'bottom' },
+      { label:'Sessions', data:sessions, type:'line', yAxisID:'ySessions', borderColor:'rgba(136,135,128,0.6)', backgroundColor:'transparent', borderWidth:1.5, borderDash:[5,4], pointRadius:0, fill:false, tension:0.35, order:1 },
+      { label:'Discount burn (AED)', data:discount, type:'line', yAxisID:'yDiscount', borderColor:'#E24B4A', backgroundColor:'transparent', borderWidth:1.5, borderDash:[3,3], pointRadius:discount.map(v=>v>0?2:0), pointBackgroundColor:'#E24B4A', fill:false, tension:0.3, order:0 }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    interaction:{ mode:'index', intersect:false },
+    plugins: {
+      legend:{ display:false },
+      tooltip:{
+        backgroundColor:'rgba(28,28,27,0.95)', titleColor:'#f0ede6', bodyColor:'#b0ada6',
+        borderColor:'#444', borderWidth:0.5, padding:10,
+        callbacks:{ label: ctx => {
+          const v = ctx.parsed.y;
+          if (ctx.dataset.label==='Discount burn (AED)') return ` Discount: AED ${Math.round(v)}`;
+          if (ctx.dataset.label==='Sessions') return ` Sessions: ${Math.round(v)}`;
+          return ` ${ctx.dataset.label}: ${Math.round(v)}`;
+        }}
+      },
+      annotation:{ annotations:{ activation:{
+        type:'line', xMin:activationIdx, xMax:activationIdx,
+        borderColor:'rgba(55,138,221,0.35)', borderWidth:1.5, borderDash:[4,4],
+        label:{ display:true, content:'25 May — CPC + FTU on', position:'start', yAdjust:-10, font:{size:10}, color:'rgba(55,138,221,0.8)', backgroundColor:'transparent', borderWidth:0 }
+      }}}
+    },
+    scales:{
+      x:{ stacked:true, ticks:{ font:{size:10}, color:'#666660', maxRotation:0, autoSkip:false, callback:(v,i)=>tickShow.includes(labels[i])?labels[i]:'' }, grid:{display:false} },
+      yOrders:{ type:'linear', position:'left', stacked:true, beginAtZero:true, max:14, ticks:{font:{size:10},color:'#378ADD',precision:0,stepSize:2}, grid:{color:'rgba(136,135,128,0.08)'}, border:{display:false}, title:{display:true,text:'orders',color:'#378ADD',font:{size:10}} },
+      ySessions:{ type:'linear', position:'right', beginAtZero:true, ticks:{font:{size:10},color:'#666660'}, grid:{display:false}, border:{display:false}, title:{display:true,text:'sessions',color:'#666660',font:{size:10}} },
+      yDiscount:{ type:'linear', position:'right', beginAtZero:true, display:false }
+    }
+  }
+});
+</script>
+</body>
+</html>
